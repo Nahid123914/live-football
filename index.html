@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Football</title>
+<style>
+body{margin:0;background:#071b16;color:white;font-family:Arial;text-align:center}
+header{background:#087447;padding:22px}
+h1{margin:0}
+main{padding:15px}
+button{padding:12px;margin:5px;border:0;border-radius:20px;background:#176343;color:white}
+.match{background:#123326;padding:18px;margin:12px 0;border-radius:14px}
+.teams{display:flex;justify-content:space-around;align-items:center}
+.score{font-size:25px;font-weight:bold}
+small{color:#9ed5b9}
+</style>
+</head>
+<body>
+<header>
+<h1>⚽ Live Football</h1>
+<p>ফুটবল ম্যাচের স্কোর</p>
+</header>
+<main>
+<button onclick="show('সব')">সব</button>
+<button onclick="show('লাইভ')">লাইভ</button>
+<button onclick="show('আজ')">আজকের ম্যাচ</button>
+<div id="matches"></div>
+</main>
+<script>
+const games=[
+{home:"Arsenal",away:"Chelsea",score:"2 - 1",status:"লাইভ"},
+{home:"Real Madrid",away:"Barcelona",score:"0 - 0",status:"আজ"},
+{home:"Liverpool",away:"Man City",score:"3 - 2",status:"শেষ"},
+{home:"Bangladesh",away:"India",score:"1 - 1",status:"আজ"}
+];
+function show(type){
+let list=games.filter(g=>type==="সব"||g.status===type);
+document.getElementById("matches").innerHTML=list.map(g=>`
+<div class="match">
+<div class="teams">
+<b>⚽ ${g.home}</b>
+<span class="score">${g.score}</span>
+<b>⚽ ${g.away}</b>
+</div>
+<p><small>${g.status}</small></p>
+</div>`).join("");
+}
+show("সব");
+</script>
+</body>
+</html>
